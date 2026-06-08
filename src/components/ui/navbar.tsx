@@ -225,19 +225,6 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
           {/* Right side */}
           <div className="flex items-center gap-3">
             <Button
-              className="text-sm font-medium hover:bg-accent hover:text-accent-foreground"
-              onClick={(e) => {
-                e.preventDefault()
-                if (onSignInClick) {
-                  onSignInClick()
-                }
-              }}
-              size="sm"
-              variant="ghost"
-            >
-              {signInText}
-            </Button>
-            <Button
               className="h-9 rounded-md px-4 text-sm font-medium shadow-sm"
               onClick={(e) => {
                 e.preventDefault()

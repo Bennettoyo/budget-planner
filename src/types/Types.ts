@@ -1,3 +1,5 @@
+import type { User } from "@supabase/supabase-js"
+
 export type Page = "home" | "accounts" | "budgets" | "goals"
 
 // Types
@@ -34,4 +36,9 @@ export const Currency: Record<string, string> = {
   GBP: "£",
   USD: "$",
   EUR: "€",
+}
+
+export interface AuthContextType {
+  user: User | null
+  loading: boolean
 }
