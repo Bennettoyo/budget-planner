@@ -43,8 +43,8 @@ function Accounts() {
             onClick={() => setSelectedAccount(account)}
           />
         ))}
+        <AccountDialog onAdd={handleAddAccount} />
       </div>
-      <AccountDialog onAdd={handleAddAccount} />
       {selectedAccount && (
         <AccountEditDialog
           account={selectedAccount}
