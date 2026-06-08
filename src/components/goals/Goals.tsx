@@ -1,14 +1,16 @@
+import { ProgressWithLabel } from "../shared/ProgressWithLabel"
+import { GoalsDialog } from "./GoalsDialog"
+
 function Goals() {
   return (
-    <div>
-      <h1>Goals</h1>
-      <p>How much I already saved?</p>
-      <div>
-        <span>Icon</span> progress bar - £0{" "}
+    <div className="p-3">
+      <h1 className="mb-5 font-bold">Goals</h1>
+      <div className="mb-5 flex flex-col gap-10">
+        <ProgressWithLabel />
       </div>
-      <button>Create Goal</button>
+      <GoalsDialog />
     </div>
-  );
+  )
 }
 
-export default Goals;
+export default Goals

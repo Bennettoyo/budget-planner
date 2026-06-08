@@ -30,9 +30,9 @@ export function BudgetDialog() {
         </DialogTrigger>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>New Account</DialogTitle>
+            <DialogTitle>Budget</DialogTitle>
             <DialogDescription>
-              Create a new account for your profile
+              Create a new budget for your profile
             </DialogDescription>
           </DialogHeader>
           <FieldGroup>
@@ -79,11 +79,7 @@ export function BudgetDialog() {
                   "Shopping",
                   "Housing",
                   "Transportation",
-                  "Vehicle",
                   "Life & Entertainment",
-                  "Communication, PC",
-                  "Financial Expenses",
-                  "Investments",
                   "Other",
                 ].map((category) => (
                   <div key={category} className="flex items-center gap-2">
