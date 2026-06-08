@@ -47,9 +47,13 @@ export function AccountDialog({
 
     setError("")
 
+    const {
+      data: { user },
+    } = await supabase.auth.getUser()
+
     const { data, error } = await supabase
       .from("accounts")
-      .insert(formData)
+      .insert({ ...formData, user_id: user?.id })
       .select()
       .single()
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { supabase } from "@/lib/supabase"
 import { AccountDialog } from "./AccountDialog"
-import type { Account } from "@/types/Types"
+import { Currency, type Account } from "@/types/Types"
 
 function Accounts() {
   const [accounts, setAccounts] = useState<Account[]>([])
@@ -40,7 +40,10 @@ function AccountCard({ account }: { account: Account }) {
       style={{ backgroundColor: account.colour }}
     >
       <span>{account.account_name}</span>
-      <span>{account.initial_value}</span>
+      <span>
+        {Currency[account.currency.toUpperCase()]}
+        {account.initial_value}
+      </span>
     </div>
   )
 }

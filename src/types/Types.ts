@@ -29,3 +29,9 @@ export interface Account {
   currency: string
   colour: string
 }
+
+export const Currency: Record<string, string> = {
+  GBP: "£",
+  USD: "$",
+  EUR: "€",
+}

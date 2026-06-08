@@ -1,13 +1,18 @@
-import Accounts from "./components/accounts/Accounts";
-import "./App.css";
-import Budgets from "./components/budgets/Budgets";
-import { Navbar } from "./components/ui/navbar";
-import Goals from "./components/goals/Goals";
-import { useState } from "react";
-import type { Page } from "./types/Types";
+import Accounts from "./components/accounts/Accounts"
+import "./App.css"
+import Budgets from "./components/budgets/Budgets"
+import { Navbar } from "./components/ui/navbar"
+import Goals from "./components/goals/Goals"
+import { useState } from "react"
+import type { Page } from "./types/Types"
+import { Login } from "./components/auth/Login"
+import { useAuth } from "./context/AuthContext"
 
 function App() {
-  const [activePage, setActivePage] = useState<Page>("accounts");
+  const [activePage, setActivePage] = useState<Page>("accounts")
+  const { user } = useAuth()
+
+  if (!user) return <Login />
 
   return (
     <>
@@ -34,7 +39,7 @@ function App() {
         {activePage === "goals" && <Goals />}
       </main>
     </>
-  );
+  )
 }
 
-export default App;
+export default App
