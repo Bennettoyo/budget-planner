@@ -1,17 +1,22 @@
+import { ProgressWithLabel } from "../shared/ProgressWithLabel"
+import { BudgetDialog } from "./BudgetDialog"
+
 function Budgets() {
   return (
-    <div>
-      <h1>Budgets</h1>
-      <p>How much I can spend to meet my budget?</p>
-      <p>This week</p>
-      <div>Weekly budget: progress bar, 330 GBP</div>
-      <p>This Month</p>
-      <div>Hobbies: progress bar, 330 GBP</div>
-      <p>This Year</p>
-      <div>Hobbies: progress bar, 330 GBP</div>
-      <button>Create Budget</button>
+    <div className="p-3">
+      <h1 className="mb-5 font-bold">Budgets</h1>
+      <div className="mb-5 flex flex-col gap-10">
+        <ProgressWithLabel />
+        <ProgressWithLabel />
+        <ProgressWithLabel />
+        <ProgressWithLabel />
+        <ProgressWithLabel />
+        <ProgressWithLabel />
+        <ProgressWithLabel />
+      </div>
+      <BudgetDialog />
     </div>
-  );
+  )
 }
 
-export default Budgets;
+export default Budgets
