@@ -19,7 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select"
-import type { Budget } from "@/types/Types"
+import { CATEGORIES, type Budget } from "@/types/Types"
 import { useState } from "react"
 import { supabase } from "@/lib/supabase"
 
@@ -140,14 +140,7 @@ export function BudgetDialog({ onAdd }: { onAdd: (budget: Budget) => void }) {
             <Field>
               <Label>Categories</Label>
               <div className="flex flex-wrap gap-2">
-                {[
-                  "Food & Drinks",
-                  "Shopping",
-                  "Housing",
-                  "Transportation",
-                  "Life & Entertainment",
-                  "Other",
-                ].map((category) => (
+                {CATEGORIES.map((category) => (
                   <button
                     key={category}
                     type="button"

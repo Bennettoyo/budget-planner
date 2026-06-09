@@ -58,11 +58,15 @@ export interface Transaction {
 }
 
 export const CATEGORIES = [
-  "Food & Drinks",
+  "Groceries",
+  "Eating Out",
   "Shopping",
   "Housing",
   "Transportation",
-  "Life & Entertainment",
+  "Entertainment",
+  "Health & Fitness",
+  "Subscriptions",
+  "Personal Care",
   "Other",
 ]
 

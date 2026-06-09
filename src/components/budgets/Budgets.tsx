@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { BudgetDialog } from "./BudgetDialog"
 import { supabase } from "@/lib/supabase"
-import type { Budget } from "@/types/Types"
+import type { Budget, Transaction } from "@/types/Types"
 import { BudgetEditDialog } from "./BudgetEditDialog"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Progress } from "@/components/ui/progress"
@@ -9,16 +9,34 @@ import { Progress } from "@/components/ui/progress"
 function Budgets() {
   const [budgets, setBudgets] = useState<Budget[]>([])
   const [selectedBudget, setSelectedBudget] = useState<Budget | null>(null)
+  const [transactions, setTransactions] = useState<Transaction[]>([])
 
   useEffect(() => {
-    const fetchBudgets = async () => {
-      const { data, error } = await supabase.from("budgets").select("*")
-      if (error) console.error(error)
-      else setBudgets(data)
+    const fetchData = async () => {
+      const { data: budgetsData, error: budgetsError } = await supabase
+        .from("budgets")
+        .select("*")
+      if (budgetsError) console.error(budgetsError)
+      else setBudgets(budgetsData)
+
+      const { data: transactionsData, error: transactionsError } =
+        await supabase.from("transactions").select("*")
+      if (transactionsError) console.error(transactionsError)
+      else setTransactions(transactionsData)
     }
 
-    fetchBudgets()
+    fetchData()
   }, [])
+
+  const calculateSpent = (budget: Budget) => {
+    return transactions
+      .filter(
+        (t) =>
+          t.type === "expense" &&
+          t.categories.some((c) => budget.categories.includes(c))
+      )
+      .reduce((sum, t) => sum + t.amount, 0)
+  }
 
   const handleAddBudget = (newBudget: Budget) => {
     setBudgets([...budgets, newBudget])
@@ -43,7 +61,6 @@ function Budgets() {
     },
     {} as Record<string, typeof budgets>
   )
-
   return (
     <div className="p-3">
       <h1 className="mb-5 font-bold">Budgets</h1>
@@ -54,13 +71,22 @@ function Budgets() {
               <div key={period}>
                 <h2 className="mb-3 font-bold capitalize">{period}ly</h2>
                 <div className="flex flex-col gap-4">
-                  {groupedBudgets[period].map((budget) => (
-                    <BudgetCard
-                      key={budget.id}
-                      budget={budget}
-                      onClick={() => setSelectedBudget(budget)}
-                    />
-                  ))}
+                  {groupedBudgets[period].map((budget) => {
+                    const spent = calculateSpent(budget)
+                    const percentage = Math.min(
+                      Math.round((spent / budget.amount) * 100),
+                      100
+                    )
+                    return (
+                      <BudgetCard
+                        key={budget.id}
+                        budget={budget}
+                        spent={spent}
+                        percentage={percentage}
+                        onClick={() => setSelectedBudget(budget)}
+                      />
+                    )
+                  })}
                 </div>
               </div>
             )
@@ -81,21 +107,28 @@ function Budgets() {
 
 function BudgetCard({
   budget,
+  spent,
+  percentage,
   onClick,
 }: {
   budget: Budget
+  spent: number
+  percentage: number
   onClick: () => void
 }) {
   return (
     <div onClick={onClick}>
       <Field className="w-full max-w-sm">
-        <FieldLabel htmlFor="progress-upload">
-          <span> {budget.name}</span>
+        <FieldLabel htmlFor={`progress-${budget.id}`}>
+          <span>{budget.name}</span>
           <span className="ml-auto">
-            <span className="mr-5">£{budget.amount}</span> 66%
+            <span className="mr-5">
+              £{spent.toFixed(2)} / £{budget.amount}
+            </span>
+            {percentage}%
           </span>
         </FieldLabel>
-        <Progress value={66} id="progress-upload" />
+        <Progress value={percentage} id={`progress-${budget.id}`} />
       </Field>
     </div>
   )

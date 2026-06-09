@@ -56,9 +56,14 @@ export function PaymentDialog({
     const { data, error } = await supabase
       .from("transactions")
       .insert({
-        ...formData,
         account_id: Number(formData.account_id),
+        amount: formData.amount,
+        type: formData.type,
+        categories: formData.categories,
         user_id: user?.id,
+        ...(formData.type === "transfer" && {
+          to_account_id: Number(formData.to_account_id),
+        }),
       })
       .select()
       .single()
@@ -160,7 +165,7 @@ export function PaymentDialog({
               </Select>
             </Field>
           )}
-          {formData.type !== "transfer" && (
+          {formData.type === "expense" && (
             <Field>
               <Label>Categories</Label>
               <div className="flex flex-wrap gap-2">
