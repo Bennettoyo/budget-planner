@@ -10,7 +10,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
+  // DialogTrigger,
 } from "../ui/dialog"
 import { Field, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -63,9 +63,9 @@ export function GoalsEditDialog({
       }}
     >
       <form>
-        <DialogTrigger asChild>
+        {/* <DialogTrigger asChild>
           <Button variant="outline">Edit Goal</Button>
-        </DialogTrigger>
+        </DialogTrigger> */}
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
             <DialogTitle>Edit Goal</DialogTitle>

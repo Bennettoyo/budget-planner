@@ -10,7 +10,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
+  // DialogTrigger,
 } from "../ui/dialog"
 import { Field, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -78,9 +78,9 @@ export function BudgetEditDialog({
       }}
     >
       <form>
-        <DialogTrigger asChild>
+        {/* <DialogTrigger asChild>
           <Button variant="outline">Create Budget</Button>
-        </DialogTrigger>
+        </DialogTrigger> */}
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
             <DialogTitle>Budget</DialogTitle>
