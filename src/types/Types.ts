@@ -25,17 +25,26 @@ export interface NavbarProps extends React.HTMLAttributes<HTMLElement> {
 export interface Account {
   id?: number
   account_name: string
-  bank_number: string
   type: string
   initial_value: number
-  currency: string
   colour: string
 }
 
-export const Currency: Record<string, string> = {
-  GBP: "£",
-  USD: "$",
-  EUR: "€",
+export interface Budget {
+  id?: number
+  name: string
+  period: string
+  amount: number
+  categories: string[]
+}
+
+export interface Goal {
+  id?: number
+  name: string
+  target_amount: number
+  saved: number
+  colour: string
+  note: string
 }
 
 export interface AuthContextType {

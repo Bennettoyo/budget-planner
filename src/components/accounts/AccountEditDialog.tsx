@@ -37,8 +37,8 @@ export function AccountEditDialog({
   const [error, setError] = useState("")
 
   const handleUpdate = async () => {
-    if (!formData.account_name || !formData.type || !formData.currency) {
-      setError("Please fill in account name, type and currency.")
+    if (!formData.account_name || !formData.type) {
+      setError("Please fill in details.")
       return
     }
 
@@ -87,16 +87,6 @@ export function AccountEditDialog({
             />
           </Field>
           <Field>
-            <Label htmlFor="bank-number">Bank Account Number</Label>
-            <Input
-              id="bank-number"
-              value={formData.bank_number}
-              onChange={(e) =>
-                setFormData({ ...formData, bank_number: e.target.value })
-              }
-            />
-          </Field>
-          <Field>
             <Label htmlFor="type">Type</Label>
             <Select
               value={formData.type}
@@ -106,19 +96,10 @@ export function AccountEditDialog({
                 <SelectValue placeholder="Select type" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="general">General</SelectItem>
-                <SelectItem value="cash">Cash</SelectItem>
                 <SelectItem value="current">Current</SelectItem>
+                <SelectItem value="cash">Cash</SelectItem>
                 <SelectItem value="credit">Credit Card</SelectItem>
                 <SelectItem value="savings">Savings Account</SelectItem>
-                <SelectItem value="bonus">Bonus</SelectItem>
-                <SelectItem value="insurance">Insurance</SelectItem>
-                <SelectItem value="investment">Investment</SelectItem>
-                <SelectItem value="loan">Loan</SelectItem>
-                <SelectItem value="mortgage">Mortgage</SelectItem>
-                <SelectItem value="overdraft">
-                  Account with Overdraft
-                </SelectItem>
               </SelectContent>
             </Select>
           </Field>
@@ -135,24 +116,6 @@ export function AccountEditDialog({
                 })
               }
             />
-          </Field>
-          <Field>
-            <Label htmlFor="currency">Currency</Label>
-            <Select
-              value={formData.currency}
-              onValueChange={(val) =>
-                setFormData({ ...formData, currency: val })
-              }
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Select currency" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="gbp">GBP £</SelectItem>
-                <SelectItem value="usd">USD $</SelectItem>
-                <SelectItem value="eur">EUR €</SelectItem>
-              </SelectContent>
-            </Select>
           </Field>
           <Field>
             <Label htmlFor="colour">Colour</Label>
