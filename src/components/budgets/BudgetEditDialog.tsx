@@ -22,7 +22,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select"
-import { Checkbox } from "../ui/checkbox"
 
 export function BudgetEditDialog({
   budget,
@@ -135,23 +134,27 @@ export function BudgetEditDialog({
             </Field>
             <Field>
               <Label>Categories</Label>
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-wrap gap-2">
                 {CATEGORIES.map((category) => (
-                  <div key={category} className="flex items-center gap-2">
-                    <Checkbox
-                      id={category}
-                      checked={formData.categories.includes(category)}
-                      onCheckedChange={(checked) => {
-                        setFormData({
-                          ...formData,
-                          categories: checked
-                            ? [...formData.categories, category]
-                            : formData.categories.filter((c) => c !== category),
-                        })
-                      }}
-                    />
-                    <Label htmlFor={category}>{category}</Label>
-                  </div>
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => {
+                      setFormData({
+                        ...formData,
+                        categories: formData.categories.includes(category)
+                          ? formData.categories.filter((c) => c !== category)
+                          : [...formData.categories, category],
+                      })
+                    }}
+                    className={`rounded-full border px-3 py-1 text-sm transition-colors ${
+                      formData.categories.includes(category)
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-background text-foreground hover:bg-accent"
+                    }`}
+                  >
+                    {category}
+                  </button>
                 ))}
               </div>
             </Field>

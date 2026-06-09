@@ -22,7 +22,6 @@ import { useState } from "react"
 import { CATEGORIES, type Account, type Transaction } from "@/types/Types"
 import { supabase } from "@/lib/supabase"
 import { CalculatorInput } from "../shared/CalculatorInput"
-import { Checkbox } from "../ui/checkbox"
 
 export function PaymentDialog({
   onUpdate,
@@ -36,18 +35,14 @@ export function PaymentDialog({
     amount: 0,
     type: "",
     categories: [] as string[],
+    to_account_id: "",
   })
 
   const [error, setError] = useState("")
   const [open, setOpen] = useState(false)
 
   const handleSubmit = async () => {
-    if (
-      !formData.account_id ||
-      !formData.type ||
-      !formData.amount ||
-      formData.categories.length === 0
-    ) {
+    if (!formData.account_id || !formData.type || !formData.amount) {
       setError("Please fill in all details.")
       return
     }
@@ -81,6 +76,7 @@ export function PaymentDialog({
       amount: 0,
       type: "",
       categories: [] as string[],
+      to_account_id: "",
     })
     setError("")
   }
@@ -140,28 +136,58 @@ export function PaymentDialog({
               </SelectContent>
             </Select>
           </Field>
-          <Field>
-            <Label>Categories</Label>
-            <div className="flex flex-col gap-3">
-              {CATEGORIES.map((category) => (
-                <div key={category} className="flex items-center gap-2">
-                  <Checkbox
-                    id={category}
-                    checked={formData.categories.includes(category)}
-                    onCheckedChange={(checked) => {
+          {formData.type === "transfer" && (
+            <Field>
+              <Label>To Account</Label>
+              <Select
+                value={formData.to_account_id}
+                onValueChange={(val) =>
+                  setFormData({ ...formData, to_account_id: val })
+                }
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Select destination account" />
+                </SelectTrigger>
+                <SelectContent>
+                  {accounts
+                    .filter((a) => String(a.id) !== formData.account_id)
+                    .map((account) => (
+                      <SelectItem key={account.id} value={String(account.id)}>
+                        {account.account_name}
+                      </SelectItem>
+                    ))}
+                </SelectContent>
+              </Select>
+            </Field>
+          )}
+          {formData.type !== "transfer" && (
+            <Field>
+              <Label>Categories</Label>
+              <div className="flex flex-wrap gap-2">
+                {CATEGORIES.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => {
                       setFormData({
                         ...formData,
-                        categories: checked
-                          ? [...formData.categories, category]
-                          : formData.categories.filter((c) => c !== category),
+                        categories: formData.categories.includes(category)
+                          ? formData.categories.filter((c) => c !== category)
+                          : [...formData.categories, category],
                       })
                     }}
-                  />
-                  <Label htmlFor={category}>{category}</Label>
-                </div>
-              ))}
-            </div>
-          </Field>
+                    className={`rounded-full border px-3 py-1 text-sm transition-colors ${
+                      formData.categories.includes(category)
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-background text-foreground hover:bg-accent"
+                    }`}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+            </Field>
+          )}
           <Field>
             <Label htmlFor="initial-value">Amount</Label>
             <CalculatorInput

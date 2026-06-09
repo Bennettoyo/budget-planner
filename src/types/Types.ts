@@ -54,6 +54,7 @@ export interface Transaction {
   type: string
   categories: string[]
   user_id?: string
+  to_account_id?: number
 }
 
 export const CATEGORIES = [

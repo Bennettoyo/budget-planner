@@ -30,10 +30,16 @@ function Accounts() {
 
   const calculateBalance = (account: Account) => {
     return transactions
-      .filter((t) => t.account_id === account.id)
+      .filter(
+        (t) => t.account_id === account.id || t.to_account_id === account.id
+      )
       .reduce((sum, t) => {
         if (t.type === "income") return sum + t.amount
         if (t.type === "expense") return sum - t.amount
+        if (t.type === "transfer" && t.account_id === account.id)
+          return sum - t.amount
+        if (t.type === "transfer" && t.to_account_id === account.id)
+          return sum + t.amount
         return sum
       }, account.initial_value)
   }
