@@ -125,10 +125,10 @@ export function AccountDialog({
             </Select>
           </Field>
           <Field>
-            <Label htmlFor="initial-value">Initial Value</Label>
+            <Label htmlFor="amount">Initial Value</Label>
             <Input
-              id="initial-value"
-              name="initial-value"
+              id="amount"
+              name="amount"
               type="number"
               value={formData.initial_value}
               onChange={(e) =>

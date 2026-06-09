@@ -47,6 +47,24 @@ export interface Goal {
   note: string
 }
 
+export interface Transaction {
+  id?: number
+  account_id: number
+  amount: number
+  type: string
+  categories: string[]
+  user_id?: string
+}
+
+export const CATEGORIES = [
+  "Food & Drinks",
+  "Shopping",
+  "Housing",
+  "Transportation",
+  "Life & Entertainment",
+  "Other",
+]
+
 export interface AuthContextType {
   user: User | null
   loading: boolean

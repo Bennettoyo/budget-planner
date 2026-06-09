@@ -1,0 +1,185 @@
+import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "../ui/dialog"
+import { Field, FieldGroup } from "@/components/ui/field"
+import { Label } from "@/components/ui/label"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select"
+import { useState } from "react"
+import { CATEGORIES, type Account, type Transaction } from "@/types/Types"
+import { supabase } from "@/lib/supabase"
+import { CalculatorInput } from "../shared/CalculatorInput"
+import { Checkbox } from "../ui/checkbox"
+
+export function PaymentDialog({
+  onUpdate,
+  accounts,
+}: {
+  onUpdate: (transaction: Transaction) => void
+  accounts: Account[]
+}) {
+  const [formData, setFormData] = useState({
+    account_id: "",
+    amount: 0,
+    type: "",
+    categories: [] as string[],
+  })
+
+  const [error, setError] = useState("")
+  const [open, setOpen] = useState(false)
+
+  const handleSubmit = async () => {
+    if (
+      !formData.account_id ||
+      !formData.type ||
+      !formData.amount ||
+      formData.categories.length === 0
+    ) {
+      setError("Please fill in all details.")
+      return
+    }
+
+    setError("")
+
+    const {
+      data: { user },
+    } = await supabase.auth.getUser()
+
+    const { data, error } = await supabase
+      .from("transactions")
+      .insert({
+        ...formData,
+        account_id: Number(formData.account_id),
+        user_id: user?.id,
+      })
+      .select()
+      .single()
+
+    if (error) console.error(error)
+    else {
+      onUpdate(data)
+      setOpen(false)
+    }
+  }
+
+  const clearDialog = () => {
+    setFormData({
+      account_id: "",
+      amount: 0,
+      type: "",
+      categories: [] as string[],
+    })
+    setError("")
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(isOpen) => {
+        setOpen(isOpen)
+        if (isOpen) clearDialog()
+      }}
+    >
+      <DialogTrigger asChild>
+        <Button>Make a Transaction</Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-sm">
+        <DialogHeader>
+          <DialogTitle>Transaction</DialogTitle>
+          <DialogDescription>
+            Add an income or expense to an account, or make a transfer
+          </DialogDescription>
+        </DialogHeader>
+        <FieldGroup>
+          <Field>
+            <Label htmlFor="account">Account</Label>
+            <Select
+              value={formData.account_id}
+              onValueChange={(val) =>
+                setFormData({ ...formData, account_id: val })
+              }
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Select Account" />
+              </SelectTrigger>
+              <SelectContent>
+                {accounts.map((account) => (
+                  <SelectItem key={account.id} value={String(account.id)}>
+                    {account.account_name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
+          <Field>
+            <Label htmlFor="type">Type</Label>
+            <Select
+              value={formData.type}
+              onValueChange={(val) => setFormData({ ...formData, type: val })}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Select Type" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="income">Income</SelectItem>
+                <SelectItem value="expense">Expense</SelectItem>
+                <SelectItem value="transfer">Transfer</SelectItem>
+              </SelectContent>
+            </Select>
+          </Field>
+          <Field>
+            <Label>Categories</Label>
+            <div className="flex flex-col gap-3">
+              {CATEGORIES.map((category) => (
+                <div key={category} className="flex items-center gap-2">
+                  <Checkbox
+                    id={category}
+                    checked={formData.categories.includes(category)}
+                    onCheckedChange={(checked) => {
+                      setFormData({
+                        ...formData,
+                        categories: checked
+                          ? [...formData.categories, category]
+                          : formData.categories.filter((c) => c !== category),
+                      })
+                    }}
+                  />
+                  <Label htmlFor={category}>{category}</Label>
+                </div>
+              ))}
+            </div>
+          </Field>
+          <Field>
+            <Label htmlFor="initial-value">Amount</Label>
+            <CalculatorInput
+              value={formData.amount}
+              onChange={(val) => setFormData({ ...formData, amount: val })}
+            />
+          </Field>
+        </FieldGroup>
+        {error && <p className="text-sm text-red-500">{error}</p>}
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
+          <Button type="button" onClick={handleSubmit}>
+            Save
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}

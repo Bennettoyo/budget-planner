@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { supabase } from "@/lib/supabase"
-import type { Budget } from "@/types/Types"
+import { CATEGORIES, type Budget } from "@/types/Types"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -136,14 +136,7 @@ export function BudgetEditDialog({
             <Field>
               <Label>Categories</Label>
               <div className="flex flex-col gap-3">
-                {[
-                  "Food & Drinks",
-                  "Shopping",
-                  "Housing",
-                  "Transportation",
-                  "Life & Entertainment",
-                  "Other",
-                ].map((category) => (
+                {CATEGORIES.map((category) => (
                   <div key={category} className="flex items-center gap-2">
                     <Checkbox
                       id={category}

@@ -14,13 +14,6 @@ import {
 import { Field, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../ui/select"
 
 export function AccountEditDialog({
   account,
@@ -83,37 +76,6 @@ export function AccountEditDialog({
               value={formData.account_name}
               onChange={(e) =>
                 setFormData({ ...formData, account_name: e.target.value })
-              }
-            />
-          </Field>
-          <Field>
-            <Label htmlFor="type">Type</Label>
-            <Select
-              value={formData.type}
-              onValueChange={(val) => setFormData({ ...formData, type: val })}
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Select type" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="current">Current</SelectItem>
-                <SelectItem value="cash">Cash</SelectItem>
-                <SelectItem value="credit">Credit Card</SelectItem>
-                <SelectItem value="savings">Savings Account</SelectItem>
-              </SelectContent>
-            </Select>
-          </Field>
-          <Field>
-            <Label htmlFor="initial-value">Initial Value</Label>
-            <Input
-              id="initial-value"
-              type="number"
-              value={formData.initial_value}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  initial_value: parseFloat(e.target.value),
-                })
               }
             />
           </Field>
