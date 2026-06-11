@@ -84,7 +84,6 @@ export function AccountDialog({
       <DialogTrigger asChild>
         {/* <Button variant="outline">Add Account</Button> */}
         <div className="flex cursor-pointer items-center justify-center gap-1 rounded-full border-2 border-blue-400 p-5 font-bold text-blue-400 transition-opacity hover:opacity-80">
-          <span>Add Account</span>
           <Plus className="h-4 w-4" />
         </div>
       </DialogTrigger>

@@ -37,6 +37,11 @@ export function TransactionsTable({
     onSortingChange: setSorting,
     getSortedRowModel: getSortedRowModel(),
     state: { sorting },
+    initialState: {
+      pagination: {
+        pageSize: 5,
+      },
+    },
   })
 
   return (
@@ -88,7 +93,6 @@ export function TransactionsTable({
       </div>
       <div className="flex items-center justify-end gap-2 py-4">
         <Button
-          variant="outline"
           size="sm"
           onClick={() => table.previousPage()}
           disabled={!table.getCanPreviousPage()}
@@ -96,7 +100,6 @@ export function TransactionsTable({
           Previous
         </Button>
         <Button
-          variant="outline"
           size="sm"
           onClick={() => table.nextPage()}
           disabled={!table.getCanNextPage()}

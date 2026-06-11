@@ -51,7 +51,7 @@ function Accounts({
   return (
     <div className="p-3">
       <h1 className="mb-5 font-bold">List of Accounts</h1>
-      <div className="mb-5 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-5">
+      <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
         {accounts.map((account) => (
           <AccountCard
             key={account.id}
@@ -89,12 +89,12 @@ function AccountCard({
 }) {
   return (
     <div
-      className="flex cursor-pointer flex-col rounded-full p-5 font-bold text-white transition-opacity hover:opacity-80"
+      className="flex cursor-pointer flex-col rounded-full p-3 font-bold text-white transition-opacity hover:opacity-80"
       style={{ backgroundColor: account.colour }}
       onClick={onClick}
     >
-      <span>{account.account_name}</span>
-      <span>£{balance.toFixed(2)}</span>
+      <span className="text-sm">{account.account_name}</span>
+      <span className="text-sm">£{balance.toFixed(2)}</span>
     </div>
   )
 }
