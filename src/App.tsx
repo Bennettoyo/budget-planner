@@ -3,15 +3,32 @@ import "./App.css"
 import Budgets from "./components/budgets/Budgets"
 import { Navbar } from "./components/ui/navbar"
 import Goals from "./components/goals/Goals"
-import { useState } from "react"
-import type { Page } from "./types/Types"
+import { useEffect, useState } from "react"
+import type { Account, Transaction, Page } from "./types/Types"
 import { Login } from "./components/auth/Login"
 import { useAuth } from "./context/AuthContext"
+import { supabase } from "./lib/supabase"
 
 function App() {
   const [activePage, setActivePage] = useState<Page>("accounts")
-  const { user } = useAuth()
+  const { user, loading } = useAuth()
+  const [accounts, setAccounts] = useState<Account[]>([])
+  const [transactions, setTransactions] = useState<Transaction[]>([])
+  const [refresh, setRefresh] = useState(0)
 
+  useEffect(() => {
+    const fetchData = async () => {
+      const { data: accountsData } = await supabase.from("accounts").select("*")
+      const { data: transactionsData } = await supabase
+        .from("transactions")
+        .select("*")
+      if (accountsData) setAccounts(accountsData)
+      if (transactionsData) setTransactions(transactionsData)
+    }
+    fetchData()
+  }, [refresh])
+
+  if (loading) return null
   if (!user) return <Login />
 
   return (
@@ -32,10 +49,16 @@ function App() {
         ]}
         onNavLinkClick={(label) => setActivePage(label.toLowerCase() as Page)}
       />
-
       <main>
-        {activePage === "accounts" && <Accounts />}
-        {activePage === "budgets" && <Budgets />}
+        {activePage === "accounts" && (
+          <Accounts
+            accounts={accounts}
+            setAccounts={setAccounts}
+            transactions={transactions}
+            onTransactionAdd={() => setRefresh((prev) => prev + 1)}
+          />
+        )}
+        {activePage === "budgets" && <Budgets transactions={transactions} />}
         {activePage === "goals" && <Goals />}
       </main>
     </>

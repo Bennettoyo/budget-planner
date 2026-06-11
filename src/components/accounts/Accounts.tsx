@@ -1,32 +1,22 @@
-import { useEffect, useState } from "react"
-import { supabase } from "@/lib/supabase"
-import { AccountDialog } from "./AccountDialog"
+import { useState } from "react"
 import { type Account, type Transaction } from "@/types/Types"
+import { AccountDialog } from "./AccountDialog"
 import { AccountEditDialog } from "./AccountEditDialog"
-import { PaymentDialog } from "./TransactionsDialog"
+import { PaymentDialog } from "../transactions/TransactionsDialog"
+import { TransactionsTable } from "../transactions/TransactionsTable"
 
-function Accounts() {
-  const [accounts, setAccounts] = useState<Account[]>([])
+function Accounts({
+  accounts,
+  setAccounts,
+  transactions,
+  onTransactionAdd,
+}: {
+  accounts: Account[]
+  setAccounts: (accounts: Account[]) => void
+  transactions: Transaction[]
+  onTransactionAdd: () => void
+}) {
   const [selectedAccount, setSelectedAccount] = useState<Account | null>(null)
-  const [transactions, setTransactions] = useState<Transaction[]>([])
-  const [refresh, setRefresh] = useState(0)
-
-  useEffect(() => {
-    const fetchData = async () => {
-      const { data: accountsData, error: accountsError } = await supabase
-        .from("accounts")
-        .select("*")
-      if (accountsError) console.error(accountsError)
-      else setAccounts(accountsData)
-
-      const { data: transactionsData, error: transactionsError } =
-        await supabase.from("transactions").select("*")
-      if (transactionsError) console.error(transactionsError)
-      else setTransactions(transactionsData)
-    }
-
-    fetchData()
-  }, [refresh])
 
   const calculateBalance = (account: Account) => {
     return transactions
@@ -58,10 +48,6 @@ function Accounts() {
     setSelectedAccount(null)
   }
 
-  const handleAddTransaction = () => {
-    setRefresh((prev) => prev + 1)
-  }
-
   return (
     <div className="p-3">
       <h1 className="mb-5 font-bold">List of Accounts</h1>
@@ -76,6 +62,7 @@ function Accounts() {
         ))}
         <AccountDialog onAdd={handleAddAccount} />
       </div>
+      <TransactionsTable accounts={accounts} transactions={transactions} />
       {selectedAccount && (
         <AccountEditDialog
           account={selectedAccount}
@@ -85,7 +72,7 @@ function Accounts() {
         />
       )}
       {accounts && (
-        <PaymentDialog onUpdate={handleAddTransaction} accounts={accounts} />
+        <PaymentDialog onUpdate={onTransactionAdd} accounts={accounts} />
       )}
     </div>
   )

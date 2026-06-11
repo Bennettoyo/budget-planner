@@ -6,26 +6,17 @@ import { BudgetEditDialog } from "./BudgetEditDialog"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Progress } from "@/components/ui/progress"
 
-function Budgets() {
+function Budgets({ transactions }: { transactions: Transaction[] }) {
   const [budgets, setBudgets] = useState<Budget[]>([])
   const [selectedBudget, setSelectedBudget] = useState<Budget | null>(null)
-  const [transactions, setTransactions] = useState<Transaction[]>([])
 
   useEffect(() => {
-    const fetchData = async () => {
-      const { data: budgetsData, error: budgetsError } = await supabase
-        .from("budgets")
-        .select("*")
-      if (budgetsError) console.error(budgetsError)
-      else setBudgets(budgetsData)
-
-      const { data: transactionsData, error: transactionsError } =
-        await supabase.from("transactions").select("*")
-      if (transactionsError) console.error(transactionsError)
-      else setTransactions(transactionsData)
+    const fetchBudgets = async () => {
+      const { data, error } = await supabase.from("budgets").select("*")
+      if (error) console.error(error)
+      else setBudgets(data)
     }
-
-    fetchData()
+    fetchBudgets()
   }, [])
 
   const calculateSpent = (budget: Budget) => {
@@ -61,6 +52,7 @@ function Budgets() {
     },
     {} as Record<string, typeof budgets>
   )
+
   return (
     <div className="p-3">
       <h1 className="mb-5 font-bold">Budgets</h1>
