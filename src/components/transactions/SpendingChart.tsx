@@ -95,7 +95,7 @@ export function SpendingChart({
                   <Cell key={index} fill={entry.colour} />
                 ))}
               </Pie>
-              <Tooltip formatter={(value: number) => `£${value.toFixed(2)}`} />
+              <Tooltip formatter={(value) => `£${Number(value).toFixed(2)}`} />
             </PieChart>
           </ChartContainer>
           <div className="flex flex-col gap-2">
