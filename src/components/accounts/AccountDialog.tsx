@@ -23,6 +23,8 @@ import { useState } from "react"
 import type { Account } from "@/types/Types"
 import { supabase } from "@/lib/supabase"
 import { Plus } from "lucide-react"
+import { CurrencyInput } from "../shared/CurrencyInput"
+import { ColourPicker } from "../shared/ColourPicker"
 
 export function AccountDialog({
   onAdd,
@@ -82,12 +84,11 @@ export function AccountDialog({
       }}
     >
       <DialogTrigger asChild>
-        {/* <Button variant="outline">Add Account</Button> */}
         <div className="flex cursor-pointer items-center justify-center gap-1 rounded-full border-2 border-blue-400 p-5 font-bold text-blue-400 transition-opacity hover:opacity-80">
           <Plus className="h-4 w-4" />
         </div>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-sm">
+      <DialogContent className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>New Account</DialogTitle>
           <DialogDescription>
@@ -100,11 +101,15 @@ export function AccountDialog({
             <Input
               id="account-name"
               name="account-name"
+              maxLength={20}
               value={formData.account_name}
               onChange={(e) =>
                 setFormData({ ...formData, account_name: e.target.value })
               }
             />
+            <p className="text-right text-xs text-muted-foreground">
+              {formData.account_name.length}/20
+            </p>
           </Field>
           <Field>
             <Label htmlFor="type">Type</Label>
@@ -124,31 +129,21 @@ export function AccountDialog({
             </Select>
           </Field>
           <Field>
-            <Label htmlFor="amount">Initial Value</Label>
-            <Input
+            <Label htmlFor="amount">Initial Amount</Label>
+            <CurrencyInput
               id="amount"
               name="amount"
-              type="number"
               value={formData.initial_value}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  initial_value: parseFloat(e.target.value),
-                })
+              onChange={(val) =>
+                setFormData({ ...formData, initial_value: val })
               }
             />
           </Field>
           <Field>
-            <Label htmlFor="colour">Colour</Label>
-            <Input
-              className="border-none p-0"
-              id="colour"
-              name="colour"
-              type="color"
+            <Label>Colour</Label>
+            <ColourPicker
               value={formData.colour}
-              onChange={(e) =>
-                setFormData({ ...formData, colour: e.target.value })
-              }
+              onChange={(colour) => setFormData({ ...formData, colour })}
             />
           </Field>
         </FieldGroup>

@@ -5,16 +5,19 @@ import { Field, FieldLabel } from "@/components/ui/field"
 import { Progress } from "@/components/ui/progress"
 import { GoalsDialog } from "./GoalsDialog"
 import { GoalsEditDialog } from "./GoalsEditDialog"
+import { Skeleton } from "../ui/skeleton"
 
 function Goals() {
   const [goals, setGoals] = useState<Goal[]>([])
   const [selectedGoal, setSelectedGoal] = useState<Goal | null>(null)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     const fetchGoals = async () => {
       const { data, error } = await supabase.from("goals").select("*")
       if (error) console.error(error)
       else setGoals(data)
+      setLoading(false)
     }
 
     fetchGoals()
@@ -34,21 +37,45 @@ function Goals() {
     setSelectedGoal(null)
   }
 
+  if (loading)
+    return (
+      <div className="p-3">
+        <Skeleton className="mb-5 h-6 w-32" />
+        <div className="flex flex-col gap-4">
+          {[...Array(3)].map((_, i) => (
+            <Skeleton key={i} className="h-12 w-full max-w-sm" />
+          ))}
+        </div>
+      </div>
+    )
+
   return (
     <div className="p-3">
       <h1 className="mb-5 font-bold">Goals</h1>
-      <div className="mb-5 flex flex-col gap-10">
-        {goals.map((goal) => (
-          <div key={goal.id}>
-            <GoalCard
-              key={goal.id}
-              goal={goal}
-              onClick={() => setSelectedGoal(goal)}
-            />
+      {goals.length === 0 ? (
+        <div className="flex flex-col items-center justify-center gap-3 py-16 text-center">
+          <p className="text-lg font-medium">No goals yet</p>
+          <p className="text-sm text-muted-foreground">
+            Set a goal to start saving toward something
+          </p>
+          <GoalsDialog onAdd={handleAddGoal} />
+        </div>
+      ) : (
+        <>
+          <div className="mb-5 flex flex-col gap-10">
+            {goals.map((goal) => (
+              <div key={goal.id}>
+                <GoalCard
+                  key={goal.id}
+                  goal={goal}
+                  onClick={() => setSelectedGoal(goal)}
+                />
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-      <GoalsDialog onAdd={handleAddGoal} />
+          <GoalsDialog onAdd={handleAddGoal} />
+        </>
+      )}
       {selectedGoal && (
         <GoalsEditDialog
           goal={selectedGoal}

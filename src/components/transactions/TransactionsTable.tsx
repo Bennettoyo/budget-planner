@@ -15,9 +15,24 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import type { Account, Transaction } from "@/types/Types"
 import { createColumns } from "./columns.tsx"
+
+type Period = "week" | "month" | "year" | "all"
+
+const filterByPeriod = (transactions: Transaction[], period: Period) => {
+  if (period === "all") return transactions
+
+  const now = new Date()
+  const start = new Date()
+
+  if (period === "week") start.setDate(now.getDate() - 7)
+  if (period === "month") start.setDate(1)
+  if (period === "year") start.setMonth(0, 1)
+
+  return transactions.filter((t) => new Date(t.created_at) >= start)
+}
 
 export function TransactionsTable({
   transactions,
@@ -28,9 +43,15 @@ export function TransactionsTable({
 }) {
   const columns = createColumns(accounts)
   const [sorting, setSorting] = useState<SortingState>([])
+  const [period, setPeriod] = useState<Period>("month")
+
+  const filteredTransactions = useMemo(
+    () => filterByPeriod(transactions, period),
+    [transactions, period]
+  )
 
   const table = useReactTable({
-    data: transactions,
+    data: filteredTransactions,
     columns,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
@@ -39,13 +60,37 @@ export function TransactionsTable({
     state: { sorting },
     initialState: {
       pagination: {
-        pageSize: 5,
+        pageSize: 7,
       },
     },
   })
 
+  const periods: { label: string; value: Period }[] = [
+    { label: "This Week", value: "week" },
+    { label: "This Month", value: "month" },
+    { label: "This Year", value: "year" },
+    { label: "All Time", value: "all" },
+  ]
+
+  const handlePeriodChange = (newPeriod: Period) => {
+    setPeriod(newPeriod)
+    table.setPageIndex(0)
+  }
+
   return (
     <div>
+      <div className="mb-4 flex gap-2">
+        {periods.map((p) => (
+          <Button
+            key={p.value}
+            size="sm"
+            variant={period === p.value ? "default" : "outline"}
+            onClick={() => handlePeriodChange(p.value)}
+          >
+            {p.label}
+          </Button>
+        ))}
+      </div>
       <div className="overflow-hidden rounded-md border">
         <Table>
           <TableHeader>

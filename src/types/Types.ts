@@ -54,6 +54,7 @@ export interface Transaction {
   type: string
   categories: string[]
   user_id?: string
+  created_at: string
   to_account_id?: number
 }
 
@@ -73,4 +74,12 @@ export const CATEGORIES = [
 export interface AuthContextType {
   user: User | null
   loading: boolean
+  signOut: () => Promise<void>
+}
+
+export interface CurrencyInputProps {
+  id: string
+  name: string
+  value: number
+  onChange: (value: number) => void
 }

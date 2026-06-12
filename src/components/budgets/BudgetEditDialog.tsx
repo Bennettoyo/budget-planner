@@ -4,7 +4,6 @@ import { CATEGORIES, type Budget } from "@/types/Types"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -22,6 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select"
+import { CurrencyInput } from "../shared/CurrencyInput"
 
 export function BudgetEditDialog({
   budget,
@@ -77,10 +77,7 @@ export function BudgetEditDialog({
       }}
     >
       <form>
-        {/* <DialogTrigger asChild>
-          <Button variant="outline">Create Budget</Button>
-        </DialogTrigger> */}
-        <DialogContent className="sm:max-w-sm">
+      <DialogContent className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm">
           <DialogHeader>
             <DialogTitle>Budget</DialogTitle>
             <DialogDescription>
@@ -119,17 +116,11 @@ export function BudgetEditDialog({
             </Field>
             <Field>
               <Label htmlFor="amount">Amount</Label>
-              <Input
+              <CurrencyInput
                 id="amount"
                 name="amount"
-                type="number"
                 value={formData.amount}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    amount: parseFloat(e.target.value),
-                  })
-                }
+                onChange={(val) => setFormData({ ...formData, amount: val })}
               />
             </Field>
             <Field>
@@ -164,9 +155,6 @@ export function BudgetEditDialog({
             <Button variant="destructive" type="button" onClick={handleDelete}>
               Delete
             </Button>
-            <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
-            </DialogClose>
             <Button type="submit" onClick={handleUpdate}>
               Save changes
             </Button>

@@ -66,7 +66,7 @@ export function CalculatorInput({ value, onChange }: CalculatorInputProps) {
   return (
     <div className="flex flex-col gap-2">
       <div className="min-h-10 rounded-md border p-3 text-right font-mono text-lg">
-        {display || "0"}
+        £{display || "0"}
       </div>
       <div className="grid grid-cols-4 gap-1">
         {buttons.map((btn) => (

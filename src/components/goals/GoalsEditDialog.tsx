@@ -4,7 +4,6 @@ import type { Goal } from "@/types/Types"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -16,6 +15,8 @@ import { Field, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "../ui/textarea"
+import { CurrencyInput } from "../shared/CurrencyInput"
+import { ColourPicker } from "../shared/ColourPicker"
 
 export function GoalsEditDialog({
   goal,
@@ -63,10 +64,7 @@ export function GoalsEditDialog({
       }}
     >
       <form>
-        {/* <DialogTrigger asChild>
-          <Button variant="outline">Edit Goal</Button>
-        </DialogTrigger> */}
-        <DialogContent className="sm:max-w-sm">
+        <DialogContent className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm">
           <DialogHeader>
             <DialogTitle>Edit Goal</DialogTitle>
             <DialogDescription>Make changes to your goal</DialogDescription>
@@ -85,45 +83,29 @@ export function GoalsEditDialog({
             </Field>
             <Field>
               <Label htmlFor="target-amount">Target Amount</Label>
-              <Input
+              <CurrencyInput
                 id="target-amount"
                 name="target-amount"
-                type="number"
                 value={formData.target_amount}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    target_amount: parseFloat(e.target.value),
-                  })
+                onChange={(val) =>
+                  setFormData({ ...formData, target_amount: val })
                 }
               />
             </Field>
             <Field>
               <Label htmlFor="saved">Saved Already</Label>
-              <Input
+              <CurrencyInput
                 id="saved"
                 name="saved"
-                type="number"
                 value={formData.saved}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    saved: parseFloat(e.target.value),
-                  })
-                }
+                onChange={(val) => setFormData({ ...formData, saved: val })}
               />
             </Field>
             <Field>
-              <Label htmlFor="colour">Colour</Label>
-              <Input
-                className="border-none p-0"
-                id="colour"
-                name="colour"
-                type="color"
+              <Label>Colour</Label>
+              <ColourPicker
                 value={formData.colour}
-                onChange={(e) =>
-                  setFormData({ ...formData, colour: e.target.value })
-                }
+                onChange={(colour) => setFormData({ ...formData, colour })}
               />
             </Field>
             <Field>
@@ -142,9 +124,6 @@ export function GoalsEditDialog({
             <Button variant="destructive" type="button" onClick={handleDelete}>
               Delete
             </Button>
-            <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
-            </DialogClose>
             <Button type="button" onClick={handleUpdate}>
               Save changes
             </Button>

@@ -3,11 +3,7 @@
 import * as React from "react"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuList,
-} from "@/components/ui/navigation-menu"
+
 import {
   Popover,
   PopoverContent,
@@ -15,6 +11,9 @@ import {
 } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 import type { NavbarNavLink, NavbarProps } from "@/types/Types"
+import { useAuth } from "@/context/AuthContext"
+import { LogOut } from "lucide-react"
+import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "./navigation-menu"
 
 // Simple logo component for the navbar
 const Logo = (props: React.SVGAttributes<SVGElement>) => {
@@ -88,22 +87,16 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
   (
     {
       className,
-      logo = <Logo />,
-      logoHref = "#",
       navigationLinks = defaultNavigationLinks,
-      signInText = "Sign In",
-      signInHref = "#signin",
-      ctaText = "Get Started",
-      ctaHref = "#get-started",
-      onSignInClick,
-      onCtaClick,
       onNavLinkClick,
       ...props
     },
     ref
   ) => {
     const [isMobile, setIsMobile] = useState(false)
+    const [mobileOpen, setMobileOpen] = useState(false)
     const containerRef = useRef<HTMLElement>(null)
+    const { signOut } = useAuth()
 
     useEffect(() => {
       const checkWidth = () => {
@@ -147,12 +140,12 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
         ref={combinedRef}
         {...(props as any)}
       >
-        <div className="container mx-auto flex h-16 max-w-screen-2xl items-center justify-between gap-4">
+        <div className="container flex h-16 max-w-screen-2xl items-center justify-between gap-4">
           {/* Left side */}
           <div className="flex items-center gap-2">
             {/* Mobile menu trigger */}
             {isMobile && (
-              <Popover>
+              <Popover open={mobileOpen} onOpenChange={setMobileOpen}>
                 <PopoverTrigger asChild>
                   <Button
                     className="group h-9 w-9 hover:bg-accent hover:text-accent-foreground"
@@ -175,7 +168,10 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                                 ? "bg-accent text-accent-foreground"
                                 : "text-foreground/80"
                             )}
-                            onClick={() => onNavLinkClick?.(link.label)}
+                            onClick={() => {
+                              onNavLinkClick?.(link.label)
+                              setMobileOpen(false)
+                            }}
                           >
                             {link.label}
                           </button>
@@ -202,11 +198,11 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                 <NavigationMenu className="flex">
                   <NavigationMenuList className="gap-1">
                     {navigationLinks.map((link, index) => (
-                      <NavigationMenuItem key={index}>
+                      <NavigationMenuItem key={index} className="w-full">
                         <button
                           type="button"
                           className={cn(
-                            "group inline-flex h-9 w-max cursor-pointer items-center justify-center rounded-md px-4 py-2 text-sm font-medium no-underline transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
+                            "group inline-flex h-9 w-full cursor-pointer items-center justify-start rounded-md px-4 py-2 text-sm font-medium no-underline transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50",
                             link.active
                               ? "bg-accent text-accent-foreground"
                               : "text-foreground/80 hover:text-foreground"
@@ -223,18 +219,15 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
             </div>
           </div>
           {/* Right side */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center">
             <Button
-              className="h-9 rounded-md px-4 text-sm font-medium shadow-sm"
-              onClick={(e) => {
-                e.preventDefault()
-                if (onCtaClick) {
-                  onCtaClick()
-                }
-              }}
+              variant="ghost"
               size="sm"
+              className="text-sm font-medium"
+              onClick={signOut}
             >
-              {ctaText}
+              <LogOut className="mr-2 h-4 w-4" />
+              Sign Out
             </Button>
           </div>
         </div>

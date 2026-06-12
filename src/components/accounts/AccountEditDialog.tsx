@@ -4,7 +4,6 @@ import type { Account } from "@/types/Types"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -14,6 +13,7 @@ import {
 import { Field, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { ColourPicker } from "../shared/ColourPicker"
 
 export function AccountEditDialog({
   account,
@@ -63,7 +63,7 @@ export function AccountEditDialog({
         if (!isOpen) onClose()
       }}
     >
-      <DialogContent className="sm:max-w-sm">
+      <DialogContent className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>Edit Account</DialogTitle>
           <DialogDescription>Update or delete this account</DialogDescription>
@@ -73,22 +73,22 @@ export function AccountEditDialog({
             <Label htmlFor="account-name">Account Name</Label>
             <Input
               id="account-name"
+              name="account-name"
+              maxLength={20}
               value={formData.account_name}
               onChange={(e) =>
                 setFormData({ ...formData, account_name: e.target.value })
               }
             />
+            <p className="text-right text-xs text-muted-foreground">
+              {formData.account_name.length}/20
+            </p>
           </Field>
           <Field>
-            <Label htmlFor="colour">Colour</Label>
-            <Input
-              className="border-none p-0"
-              id="colour"
-              type="color"
+            <Label>Colour</Label>
+            <ColourPicker
               value={formData.colour}
-              onChange={(e) =>
-                setFormData({ ...formData, colour: e.target.value })
-              }
+              onChange={(colour) => setFormData({ ...formData, colour })}
             />
           </Field>
         </FieldGroup>
@@ -97,9 +97,6 @@ export function AccountEditDialog({
           <Button variant="destructive" type="button" onClick={handleDelete}>
             Delete
           </Button>
-          <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
-          </DialogClose>
           <Button type="button" onClick={handleUpdate}>
             Save changes
           </Button>

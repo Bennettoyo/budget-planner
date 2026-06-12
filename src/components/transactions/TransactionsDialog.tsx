@@ -97,7 +97,7 @@ export function PaymentDialog({
       <DialogTrigger asChild>
         <Button>Make a Transaction</Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-sm">
+      <DialogContent className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>Transaction</DialogTitle>
           <DialogDescription>

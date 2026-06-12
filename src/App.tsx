@@ -11,10 +11,11 @@ import { supabase } from "./lib/supabase"
 
 function App() {
   const [activePage, setActivePage] = useState<Page>("accounts")
-  const { user, loading } = useAuth()
+  const { user, loading: authLoading } = useAuth()
   const [accounts, setAccounts] = useState<Account[]>([])
   const [transactions, setTransactions] = useState<Transaction[]>([])
   const [refresh, setRefresh] = useState(0)
+  const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
     const fetchData = async () => {
@@ -24,11 +25,12 @@ function App() {
         .select("*")
       if (accountsData) setAccounts(accountsData)
       if (transactionsData) setTransactions(transactionsData)
+      setIsLoading(false)
     }
     fetchData()
   }, [refresh])
 
-  if (loading) return null
+  if (authLoading) return null
   if (!user) return <Login />
 
   return (
@@ -56,6 +58,7 @@ function App() {
             setAccounts={setAccounts}
             transactions={transactions}
             onTransactionAdd={() => setRefresh((prev) => prev + 1)}
+            loading={isLoading}
           />
         )}
         {activePage === "budgets" && <Budgets transactions={transactions} />}

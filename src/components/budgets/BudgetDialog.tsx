@@ -22,6 +22,7 @@ import {
 import { CATEGORIES, type Budget } from "@/types/Types"
 import { useState } from "react"
 import { supabase } from "@/lib/supabase"
+import { CurrencyInput } from "../shared/CurrencyInput"
 
 export function BudgetDialog({ onAdd }: { onAdd: (budget: Budget) => void }) {
   const [formData, setFormData] = useState<Budget>({
@@ -83,9 +84,9 @@ export function BudgetDialog({ onAdd }: { onAdd: (budget: Budget) => void }) {
     >
       <form>
         <DialogTrigger asChild>
-          <Button variant="outline">Create Budget</Button>
+          <Button>Create Budget</Button>
         </DialogTrigger>
-        <DialogContent className="sm:max-w-sm">
+      <DialogContent className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm">
           <DialogHeader>
             <DialogTitle>Budget</DialogTitle>
             <DialogDescription>
@@ -124,17 +125,11 @@ export function BudgetDialog({ onAdd }: { onAdd: (budget: Budget) => void }) {
             </Field>
             <Field>
               <Label htmlFor="amount">Amount</Label>
-              <Input
+              <CurrencyInput
                 id="amount"
                 name="amount"
-                type="number"
                 value={formData.amount}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    amount: parseFloat(e.target.value),
-                  })
-                }
+                onChange={(val) => setFormData({ ...formData, amount: val })}
               />
             </Field>
             <Field>
