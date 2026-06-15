@@ -28,7 +28,7 @@ function App() {
       setIsLoading(false)
     }
     fetchData()
-  }, [refresh])
+  }, [refresh, user])
 
   if (authLoading) return null
   if (!user) return <Login />
