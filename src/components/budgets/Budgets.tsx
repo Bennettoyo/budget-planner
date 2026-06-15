@@ -89,9 +89,7 @@ function Budgets({ transactions }: { transactions: Transaction[] }) {
       {budgets.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-3 py-16 text-center">
           <p className="text-lg font-medium">No budgets yet</p>
-          <p className="text-sm text-muted-foreground">
-            Create a budget to start tracking your spending
-          </p>
+          <p className="text-sm text-muted-foreground">Create a new budget</p>
           <BudgetDialog onAdd={handleAddBudget} />
         </div>
       ) : (
@@ -124,8 +122,8 @@ function Budgets({ transactions }: { transactions: Transaction[] }) {
                 )
             )}
           </div>
-          <SpendingChart transactions={transactions} />
           <BudgetDialog onAdd={handleAddBudget} />
+          <SpendingChart transactions={transactions} />
         </>
       )}
       {selectedBudget && (

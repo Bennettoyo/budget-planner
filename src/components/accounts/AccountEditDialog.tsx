@@ -63,7 +63,10 @@ export function AccountEditDialog({
         if (!isOpen) onClose()
       }}
     >
-      <DialogContent className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm">
+      <DialogContent
+        onOpenAutoFocus={(e) => e.preventDefault()}
+        className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm"
+      >
         <DialogHeader>
           <DialogTitle>Edit Account</DialogTitle>
           <DialogDescription>Update or delete this account</DialogDescription>

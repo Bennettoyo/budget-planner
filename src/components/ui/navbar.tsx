@@ -13,7 +13,11 @@ import { cn } from "@/lib/utils"
 import type { NavbarNavLink, NavbarProps } from "@/types/Types"
 import { useAuth } from "@/context/AuthContext"
 import { LogOut } from "lucide-react"
-import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "./navigation-menu"
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuList,
+} from "./navigation-menu"
 
 // Simple logo component for the navbar
 const Logo = (props: React.SVGAttributes<SVGElement>) => {
@@ -155,7 +159,7 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
                     <HamburgerIcon />
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent align="start" className="w-48 p-2">
+                <PopoverContent align="start" className="w-full p-2">
                   <NavigationMenu className="max-w-none">
                     <NavigationMenuList className="flex-col items-start gap-1">
                       {navigationLinks.map((link, index) => (

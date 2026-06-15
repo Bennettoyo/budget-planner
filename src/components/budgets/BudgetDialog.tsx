@@ -86,12 +86,13 @@ export function BudgetDialog({ onAdd }: { onAdd: (budget: Budget) => void }) {
         <DialogTrigger asChild>
           <Button>Create Budget</Button>
         </DialogTrigger>
-      <DialogContent className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm">
+        <DialogContent
+          onOpenAutoFocus={(e) => e.preventDefault()}
+          className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm"
+        >
           <DialogHeader>
             <DialogTitle>Budget</DialogTitle>
-            <DialogDescription>
-              Create a new budget for your profile
-            </DialogDescription>
+            <DialogDescription>Create a new budget</DialogDescription>
           </DialogHeader>
           <FieldGroup>
             <Field>

@@ -64,7 +64,10 @@ export function GoalsEditDialog({
       }}
     >
       <form>
-        <DialogContent className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm">
+        <DialogContent
+          onOpenAutoFocus={(e) => e.preventDefault()}
+          className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm"
+        >
           <DialogHeader>
             <DialogTitle>Edit Goal</DialogTitle>
             <DialogDescription>Make changes to your goal</DialogDescription>

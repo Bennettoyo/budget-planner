@@ -88,12 +88,13 @@ export function AccountDialog({
           <Plus className="h-4 w-4" />
         </div>
       </DialogTrigger>
-      <DialogContent className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm">
+      <DialogContent
+        onOpenAutoFocus={(e) => e.preventDefault()}
+        className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm"
+      >
         <DialogHeader>
           <DialogTitle>New Account</DialogTitle>
-          <DialogDescription>
-            Create a new account for your profile
-          </DialogDescription>
+          <DialogDescription>Create a new account</DialogDescription>
         </DialogHeader>
         <FieldGroup>
           <Field>

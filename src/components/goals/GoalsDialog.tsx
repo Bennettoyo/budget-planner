@@ -78,12 +78,13 @@ export function GoalsDialog({ onAdd }: { onAdd: (goal: Goal) => void }) {
         <DialogTrigger asChild>
           <Button>Create Goal</Button>
         </DialogTrigger>
-        <DialogContent className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm">
+        <DialogContent
+          onOpenAutoFocus={(e) => e.preventDefault()}
+          className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm"
+        >
           <DialogHeader>
             <DialogTitle>New Goal</DialogTitle>
-            <DialogDescription>
-              Create a new goal for your profile
-            </DialogDescription>
+            <DialogDescription>Create a new goal</DialogDescription>
           </DialogHeader>
           <FieldGroup>
             <Field>

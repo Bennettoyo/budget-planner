@@ -77,12 +77,13 @@ export function BudgetEditDialog({
       }}
     >
       <form>
-      <DialogContent className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm">
+        <DialogContent
+          onOpenAutoFocus={(e) => e.preventDefault()}
+          className="max-h-[90vh] w-full max-w-[95vw] overflow-y-auto sm:max-w-sm"
+        >
           <DialogHeader>
             <DialogTitle>Budget</DialogTitle>
-            <DialogDescription>
-              Create a new budget for your profile
-            </DialogDescription>
+            <DialogDescription>Create a new budget</DialogDescription>
           </DialogHeader>
           <FieldGroup>
             <Field>
